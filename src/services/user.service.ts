@@ -16,9 +16,18 @@ export const findAll = async (): Promise<IUser[]> => {
     
 }
 
-export const findUserWithId = async (id:string): Promise<IUser|null> => {
-    const user:IUser|null = await User.findById(id).select({hobbies:0});
-    return user;
+export const findUserWithId = async (id:string): Promise<IUser|IError|null> => {
+    try {
+        const user:IUser|null = await User.findById(id).select({hobbies:0});
+        return user;
+    }
+    catch(exception)
+    {
+        console.log(exception)
+        const messageToShow:string = exception.message;
+        const error:IError = {name:exception.name,message:messageToShow};
+        return error;
+    }
 }
 
 export const addUser = async (user:IUser): Promise<IUser|IError> => {

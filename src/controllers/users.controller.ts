@@ -9,10 +9,12 @@ export const getAllUsers = async (req: Request,res: Response,next: NextFunction)
 }
 export const getSpecificUser = async (req: Request,res: Response,next: NextFunction) => {
     const id:string = req.params.id as string;
-    const user:IUser|null = await findUserWithId(id);
-    if(user)
+    const user:IUser|IError|null = await findUserWithId(id);
+    if(user && !isIError(user))
         return res.status(200).json(user)
-    else 
+    else if(isIError(user))
+        return res.status(400).json({success:false,name:user.name,message:user.message})
+    else
         return res.status(400).json({success:false,message:"Cannot find the user!"})
 }
 export const addNewUser = async (req: Request,res: Response,next: NextFunction) => {
